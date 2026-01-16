@@ -1,0 +1,13 @@
+RuleTable,CreditScoreAssignment,,,
+Import,com.example.drools.model.Person,,,
+,CONDITION,CONDITION,ACTION,ACTION
+,age,income,setCreditScore,setReason
+Young High Income,< 30,>= 100000,EXCELLENT,Young professional with high income
+Adult High Income,>= 30,>= 150000,EXCELLENT,High earning adult
+Young Good Income,< 30,>= 60000,GOOD,Young adult with good earning potential
+Adult Good Income,>= 30,>= 75000,GOOD,Stable adult income
+Young Fair Income,< 30,>= 40000,FAIR,Young adult building credit
+Adult Fair Income,>= 30,>= 50000,FAIR,Average income adult
+Senior Stable,>= 60,>= 40000,GOOD,Senior with stable income
+Low Income,,< 30000,POOR,Insufficient income for good credit
+Default Credit,,,FAIR,Default credit assignment

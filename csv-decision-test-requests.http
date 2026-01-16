@@ -1,0 +1,62 @@
+# CSV Decision Table Test Requests
+
+### Test Case 1: Young High Income - Should get premium rate
+POST http://localhost:8080/drools/loan/evaluate
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "age": 28,
+    "income": 120000
+}
+
+### Test Case 2: Adult with Medium Income - Should get standard rate
+POST http://localhost:8080/drools/loan/evaluate
+Content-Type: application/json
+
+{
+    "name": "Jane Smith",
+    "age": 35,
+    "income": 65000
+}
+
+### Test Case 3: Young Low Income - Should be rejected
+POST http://localhost:8080/drools/loan/evaluate
+Content-Type: application/json
+
+{
+    "name": "Mike Wilson",
+    "age": 22,
+    "income": 25000
+}
+
+### Test Case 4: Senior with Stable Income - Should get senior discount
+POST http://localhost:8080/drools/loan/evaluate
+Content-Type: application/json
+
+{
+    "name": "Robert Johnson",
+    "age": 67,
+    "income": 55000
+}
+
+### Test Case 5: Person with Predefined Credit Score
+POST http://localhost:8080/drools/loan/evaluate
+Content-Type: application/json
+
+{
+    "name": "Sarah Davis",
+    "age": 45,
+    "income": 95000,
+    "creditScore": "EXCELLENT"
+}
+
+### Test Case 6: High Income Adult - Should get excellent rate
+POST http://localhost:8080/drools/loan/evaluate
+Content-Type: application/json
+
+{
+    "name": "David Brown",
+    "age": 42,
+    "income": 180000
+}

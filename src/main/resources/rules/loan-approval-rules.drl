@@ -1,0 +1,76 @@
+package com.example.drools.rules;
+
+import com.example.drools.model.Person;
+
+// Loan Approval Rules
+rule "Approve Loan - Young High Income Excellent Credit"
+    when
+        $person : Person(age >= 18, income >= 100000, creditScore == "EXCELLENT", approved == null)
+    then
+        $person.setApproved(true);
+        $person.setReason("Approved - Young high earner with excellent credit");
+        System.out.println("✅ Fired: Loan Approved - Young High Income for " + $person.getName());
+end
+
+rule "Approve Loan - Adult High Income Excellent Credit"
+    when
+        $person : Person(age >= 25, income >= 80000, creditScore == "EXCELLENT", approved == null)
+    then
+        $person.setApproved(true);
+        $person.setReason("Approved - Adult with high income and excellent credit");
+        System.out.println("✅ Fired: Loan Approved - Adult High Income for " + $person.getName());
+end
+
+rule "Approve Loan - Adult Good Credit"
+    when
+        $person : Person(age >= 25, income >= 60000, creditScore == "GOOD", approved == null)
+    then
+        $person.setApproved(true);
+        $person.setReason("Approved - Adult with good income and credit");
+        System.out.println("✅ Fired: Loan Approved - Adult Good Credit for " + $person.getName());
+end
+
+rule "Approve Loan - Young Medium Income"
+    when
+        $person : Person(age >= 18, income >= 50000, creditScore == "GOOD", approved == null)
+    then
+        $person.setApproved(true);
+        $person.setReason("Approved - Young applicant with decent profile");
+        System.out.println("✅ Fired: Loan Approved - Young Medium Income for " + $person.getName());
+end
+
+rule "Approve Loan - Fair Credit High Income"
+    when
+        $person : Person(age >= 25, income >= 70000, creditScore == "FAIR", approved == null)
+    then
+        $person.setApproved(true);
+        $person.setReason("Approved - Adult with fair credit but good income");
+        System.out.println("✅ Fired: Loan Approved - Fair Credit High Income for " + $person.getName());
+end
+
+rule "Reject Loan - Young Low Income"
+    when
+        $person : Person(age < 25, income < 40000, creditScore == "POOR", approved == null)
+    then
+        $person.setApproved(false);
+        $person.setReason("Rejected - Too young with insufficient income");
+        System.out.println("✅ Fired: Loan Rejected - Young Low Income for " + $person.getName());
+end
+
+rule "Reject Loan - Poor Credit"
+    when
+        $person : Person(age >= 25, creditScore == "POOR", approved == null)
+    then
+        $person.setApproved(false);
+        $person.setReason("Rejected - Poor credit history");
+        System.out.println("✅ Fired: Loan Rejected - Poor Credit for " + $person.getName());
+end
+
+rule "Reject Loan - Insufficient Income"
+    when
+        $person : Person(income < 30000, approved == null)
+    then
+        $person.setApproved(false);
+        $person.setReason("Rejected - Insufficient income");
+        System.out.println("✅ Fired: Loan Rejected - Insufficient Income for " + $person.getName());
+end

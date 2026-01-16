@@ -1,0 +1,14 @@
+RuleTable LoanDecisionTable
+CONDITION,CONDITION,CONDITION,ACTION,ACTION,ACTION
+,,,,,
+age,income,creditScore,approved,reason,
+> $1,> $2,$3,$4,$5,
+18,30000,POOR,false,Rejected - Poor credit and low income
+25,50000,FAIR,true,Approved - Fair credit with adequate income  
+30,80000,GOOD,true,Approved - Good credit and high income
+35,100000,EXCELLENT,true,Approved - Excellent credit
+40,25000,POOR,false,Rejected - Income too low
+45,60000,GOOD,true,Approved - Good credit
+50,40000,FAIR,false,Under review - Fair credit requires evaluation
+65,70000,GOOD,true,Approved - Good credit
+70,90000,EXCELLENT,true,Approved - Excellent credit

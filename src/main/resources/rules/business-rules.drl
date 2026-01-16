@@ -1,0 +1,12 @@
+package com.example.drools.rules
+
+import com.example.drools.model.Person
+
+rule "Customer Segmentation Rule"
+    agenda-group "customer-segmentation"
+    when
+        $person : Person()
+    then
+        $person.setReason("Customer processed");
+        System.out.println("Customer segmentation for: " + $person.getName());
+end

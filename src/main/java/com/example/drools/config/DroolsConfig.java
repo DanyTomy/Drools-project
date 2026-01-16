@@ -1,0 +1,62 @@
+package com.example.drools.config;
+
+import org.kie.api.KieServices;
+import org.kie.api.builder.KieBuilder;
+import org.kie.api.builder.KieFileSystem;
+import org.kie.api.builder.KieRepository;
+import org.kie.api.runtime.KieContainer;
+import org.kie.api.runtime.KieSession;
+import org.kie.internal.io.ResourceFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class DroolsConfig {
+    
+    private static final Logger logger = LoggerFactory.getLogger(DroolsConfig.class);
+    @Bean
+    public KieContainer kieContainer() {
+
+        KieServices ks = KieServices.Factory.get();
+        KieFileSystem kfs = ks.newKieFileSystem();
+
+        try {
+            // ✅ LOAD EXCEL DECISION TABLE
+        kfs.write(ResourceFactory
+        .newClassPathResource("rules/offer.xls")
+        .setResourceType(org.kie.api.io.ResourceType.DTABLE)
+        );
+
+
+            logger.info("✅ Loading Drools Excel decision table");
+
+            KieBuilder kieBuilder = ks.newKieBuilder(kfs).buildAll();
+            // 🔍 VALIDATE BUILD
+            if (kieBuilder.getResults().hasMessages()) {
+                kieBuilder.getResults().getMessages().forEach(msg ->
+                    logger.error("❌ Drools error [{}]: {}",
+                        msg.getLevel(), msg.getText())
+                );
+                throw new IllegalStateException("Drools build failed");
+            }
+
+            logger.info("✅ Drools build successful");
+
+            return ks.newKieContainer(
+                ks.getRepository().getDefaultReleaseId()
+            );
+
+        } catch (Exception e) {
+            logger.error("❌ Error building Drools KieContainer", e);
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Bean
+    public KieSession kieSession() {
+        return kieContainer().newKieSession();
+    }
+}
+

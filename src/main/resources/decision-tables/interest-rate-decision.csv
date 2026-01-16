@@ -1,0 +1,15 @@
+RuleTable,InterestRateDecision,,,,
+Import,com.example.drools.model.Person,,,,
+,CONDITION,CONDITION,CONDITION,ACTION,ACTION
+,age,income,creditScore,setInterestRate,setReason
+Premium Young,< 30,>= 150000,== EXCELLENT,2.5,Premium rate - Young high earner
+Premium Adult,>= 30,>= 200000,== EXCELLENT,2.75,Premium rate - High income excellent credit
+Excellent Young,< 30,>= 100000,== EXCELLENT,3.25,Excellent rate - Young with excellent credit
+Excellent Adult,>= 30,>= 100000,== EXCELLENT,3.5,Excellent rate - Adult with excellent credit
+Good Young,< 30,>= 75000,== GOOD,4.25,Good rate - Young with good credit
+Good Adult,>= 30,>= 80000,== GOOD,4.5,Good rate - Adult with good credit
+Standard Young,< 30,>= 50000,== FAIR,5.75,Standard rate - Young with fair credit
+Standard Adult,>= 30,>= 60000,== FAIR,6.0,Standard rate - Adult with fair credit
+High Risk,>= 18,,== POOR,8.5,High risk rate - Poor credit
+Senior Discount,>= 65,>= 50000,== GOOD,3.75,Senior discount rate
+Default Rate,,,,,

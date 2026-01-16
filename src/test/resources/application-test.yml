@@ -1,0 +1,10 @@
+# Test configuration
+server:
+  port: 0  # Random port for testing
+
+logging:
+  level:
+    com.example.drools: WARN
+    org.drools: WARN
+    org.springframework: WARN
+    root: WARN

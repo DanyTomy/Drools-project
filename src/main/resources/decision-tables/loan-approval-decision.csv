@@ -1,0 +1,14 @@
+RuleTable,LoanApprovalDecision,,,,
+Import,com.example.drools.model.Person,,,,
+,CONDITION,CONDITION,CONDITION,ACTION,ACTION
+,age,income,creditScore,setApproved,setReason
+Young High Income,>= 18,>= 100000,== EXCELLENT,true,Approved - Young high earner with excellent credit
+Adult High Income,>= 25,>= 80000,== EXCELLENT,true,Approved - Adult with high income and excellent credit
+Adult Medium Income Good Credit,>= 25,>= 60000,== GOOD,true,Approved - Adult with good income and credit
+Adult Low Income Excellent Credit,>= 25,>= 40000,== EXCELLENT,true,Approved - Adult with excellent credit score
+Young Medium Income,>= 18,>= 50000,== GOOD,true,Approved - Young applicant with decent profile
+Adult Medium Income Fair Credit,>= 25,>= 70000,== FAIR,true,Approved - Adult with fair credit but good income
+Senior High Income,>= 60,>= 60000,== GOOD,true,Approved - Senior with stable income
+Young Low Income,< 25,< 40000,== POOR,false,Rejected - Too young with insufficient income
+Adult Poor Credit,>= 25,,== POOR,false,Rejected - Poor credit history
+Low Income All Ages,,< 30000,,false,Rejected - Insufficient income
