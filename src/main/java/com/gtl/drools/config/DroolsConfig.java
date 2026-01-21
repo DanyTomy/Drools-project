@@ -1,9 +1,8 @@
-package com.example.drools.config;
+package com.gtl.drools.config;
 
 import org.kie.api.KieServices;
 import org.kie.api.builder.KieBuilder;
 import org.kie.api.builder.KieFileSystem;
-import org.kie.api.builder.KieRepository;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.kie.internal.io.ResourceFactory;
@@ -23,29 +22,37 @@ public class DroolsConfig {
         KieFileSystem kfs = ks.newKieFileSystem();
 
         try {
-            // ✅ LOAD EXCEL DECISION TABLE
-        kfs.write(ResourceFactory.newClassPathResource("rules/offer.xls").setResourceType(org.kie.api.io.ResourceType.DTABLE));
-        kfs.write(ResourceFactory.newClassPathResource("rules/offerReason.xls").setResourceType(org.kie.api.io.ResourceType.DTABLE));
+            //  LOAD EXCEL DECISION TABLE
+            String rulesPath = "src/main/resources/rules";
+            java.io.File rulesDir = new java.io.File(rulesPath);
+            java.io.File[] files = rulesDir.listFiles((dir, name) -> name.endsWith(".xls") || name.endsWith(".xlsx"));
+            if (files != null) {
+                for (java.io.File file : files) {
+                    kfs.write(org.kie.internal.io.ResourceFactory.newFileResource(file)
+                        .setResourceType(org.kie.api.io.ResourceType.DTABLE));
+                    logger.info("Loaded decision table: {}", file.getName());
+            }
+        }
 
-            logger.info("✅ Loading Drools Excel decision table");
+            logger.info("Loading Drools Excel decision table");
 
             KieBuilder kieBuilder = ks.newKieBuilder(kfs).buildAll();
             // 🔍 VALIDATE BUILD
             if (kieBuilder.getResults().hasMessages()) {
                 kieBuilder.getResults().getMessages().forEach(msg ->
-                    logger.error("❌ Drools error [{}]: {}",
+                    logger.error("Drools error [{}]: {}",
                         msg.getLevel(), msg.getText())
                 );
                 throw new IllegalStateException("Drools build failed");
             }
 
-            logger.info("✅ Drools build successful");
+            logger.info("Drools build successful");
 
             // Fix KieModule resolution issue
             return ks.newKieContainer(kieBuilder.getKieModule().getReleaseId());
 
         } catch (Exception e) {
-            logger.error("❌ Error building Drools KieContainer", e);
+            logger.error("Error building Drools KieContainer", e);
             throw new RuntimeException(e);
         }
     }

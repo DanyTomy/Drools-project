@@ -12,12 +12,16 @@ logging:
     com.example.drools: DEBUG
     org.drools: INFO
 
+drools:
+  decisiontable:
+    parser:
+      xls:
+        ignore-value=*
 management:
   endpoints:
     web:
       exposure:
         include: health,info,metrics
   endpoint:
-
     health:
       show-details: always

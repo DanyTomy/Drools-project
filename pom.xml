@@ -7,12 +7,12 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.1</version>
+        <version>3.5.9</version>
         <relativePath/>
     </parent>
 
-    <groupId>com.example</groupId>
-    <artifactId>drools-microservice</artifactId>
+    <groupId>com.gtl</groupId>
+    <artifactId>drools</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
@@ -21,8 +21,8 @@
 
     <properties>
         <java.version>21</java.version>
-        <drools.version>8.44.0.Final</drools.version>
-        <poi.version>5.2.4</poi.version>
+        <drools.version>9.44.0.Final</drools.version>
+        <poi.version>5.2.5</poi.version>
     </properties>
 
     <dependencies>
@@ -61,16 +61,18 @@
             <artifactId>drools-decisiontables</artifactId>
             <version>${drools.version}</version>
         </dependency>
+
         <dependency>
+            <groupId>org.kie</groupId>
+            <artifactId>kie-ci</artifactId>
+            <version>${drools.version}</version>
+      </dependency>
+
+    <dependency>
         <groupId>org.kie</groupId>
-        <artifactId>kie-ci</artifactId>
+        <artifactId>kie-api</artifactId>
         <version>${drools.version}</version>
-</dependency>
-        <dependency>
-  <groupId>org.kie</groupId>
-  <artifactId>kie-api</artifactId>
-  <version>${drools.version}</version>
-</dependency>
+    </dependency>
 
 
         <!-- Apache POI for Excel processing -->

@@ -1,9 +1,0 @@
-RuleTable,InterestRateDecision,,,
-Import,com.example.drools.model.Person,,,
-,CONDITION,CONDITION,CONDITION,ACTION
-,income,age,approved,setInterestRate
-Premium Rate,> 100000,>= 25,== true,3.5
-High Rate,> 75000,>= 30,== true,4.5
-Standard Rate,> 60000,>= 25,== true,5.5
-Basic Rate,> 50000,>= 21,== true,6.5
-Default Rate,>= 0,>= 18,== true,7.5
