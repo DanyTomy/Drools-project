@@ -3,6 +3,7 @@ package com.example.drools.service;
 import com.example.drools.model.DecisionResponse;
 import com.example.drools.model.Person;
 import com.example.drools.model.Order;
+import com.example.drools.model.Data;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.slf4j.Logger;
@@ -44,7 +45,6 @@ public class DroolsService {
             "DEFAULT"
         );
         response.setProcessedData(person);
-        
         return response;
     }
     
@@ -77,21 +77,37 @@ public class DroolsService {
     }
     
     public Order processOrder(Order order) {
+        return processOrder(order, null);
+    }
+
+    public Order processOrder(Order order, String agendaGroup) {
         KieSession kieSession = kieContainer.newKieSession();
         try {
             kieSession.insert(order);
-            int rulesFired = kieSession.fireAllRules();
-            logger.info("✅ Loan approval rules fired: {} rules for: {}", rulesFired, order.getName());
-            if (rulesFired == 0) {
-                logger.warn("❌ NO loan approval rules fired - check CSV format!");
-            return order;
+            
+            // Set agenda group focus if specified
+            if (agendaGroup != null && !agendaGroup.isEmpty()) {
+                // Handle multiple agenda groups separated by commas
+                String[] agendaGroups = agendaGroup.split(",");
+                for (String group : agendaGroups) {
+                    String trimmedGroup = group.trim();
+                    kieSession.getAgenda().getAgendaGroup(trimmedGroup).setFocus();
+                    logger.info("Setting focus to agenda group: {}", trimmedGroup);
+                }
             }
-            kieSession.dispose();
+            
+            int rulesFired = kieSession.fireAllRules();
+            logger.info("✅ Order processing rules fired: {} rules for: {}", rulesFired, order.getName());
+            if (rulesFired == 0) {
+                logger.warn("❌ NO order processing rules fired - check Excel format and agenda group!");
+            }
             return order;
         } catch (Exception e) {
             logger.error("Error processing order: {}", e.getMessage());
             throw e;
-        } 
+        } finally {
+            kieSession.dispose();
+        }
     }
 
 
@@ -126,6 +142,46 @@ public class DroolsService {
             
             return new DecisionResponse(true, "Custom rules processed", "CUSTOM_RULES");
             
+        } finally {
+            kieSession.dispose();
+        }
+    }
+
+    /**
+     * Process dynamic data using XPath operations
+     * Supports any JSON structure with agenda groups
+     */
+    public Data processDynamicData(Data data, String agendaGroup) {
+        logger.info("Processing dynamic data with agenda group: {}", agendaGroup);
+        logger.debug("Input data: {}", data);
+        
+        KieSession kieSession = kieContainer.newKieSession();
+        try {
+            kieSession.insert(data);
+            
+            // Set agenda group focus if specified
+            if (agendaGroup != null && !agendaGroup.isEmpty()) {
+                // Handle multiple agenda groups separated by commas
+                String[] agendaGroups = agendaGroup.split(",");
+                for (String group : agendaGroups) {
+                    String trimmedGroup = group.trim();
+                    kieSession.getAgenda().getAgendaGroup(trimmedGroup).setFocus();
+                    logger.info("Setting focus to agenda group: {}", trimmedGroup);
+                }
+            }
+            
+            int rulesFired = kieSession.fireAllRules();
+            logger.info("✅ Dynamic rules fired: {} rules", rulesFired);
+            logger.debug("Output data: {}", data);
+            
+            if (rulesFired == 0) {
+                logger.warn("❌ NO dynamic rules fired - check DRL format and agenda group!");
+            }
+            
+            return data;
+        } catch (Exception e) {
+            logger.error("Error processing dynamic data: {}", e.getMessage());
+            throw e;
         } finally {
             kieSession.dispose();
         }

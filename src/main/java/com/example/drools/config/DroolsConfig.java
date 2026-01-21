@@ -24,11 +24,8 @@ public class DroolsConfig {
 
         try {
             // ✅ LOAD EXCEL DECISION TABLE
-        kfs.write(ResourceFactory
-        .newClassPathResource("rules/offer.xls")
-        .setResourceType(org.kie.api.io.ResourceType.DTABLE)
-        );
-
+        kfs.write(ResourceFactory.newClassPathResource("rules/offer.xls").setResourceType(org.kie.api.io.ResourceType.DTABLE));
+        kfs.write(ResourceFactory.newClassPathResource("rules/offerReason.xls").setResourceType(org.kie.api.io.ResourceType.DTABLE));
 
             logger.info("✅ Loading Drools Excel decision table");
 
@@ -44,9 +41,8 @@ public class DroolsConfig {
 
             logger.info("✅ Drools build successful");
 
-            return ks.newKieContainer(
-                ks.getRepository().getDefaultReleaseId()
-            );
+            // Fix KieModule resolution issue
+            return ks.newKieContainer(kieBuilder.getKieModule().getReleaseId());
 
         } catch (Exception e) {
             logger.error("❌ Error building Drools KieContainer", e);
