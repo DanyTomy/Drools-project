@@ -20,10 +20,6 @@ public class DroolsServiceimpl implements DroolsService {
     @Autowired
     private KieContainer kieContainer;
 
-    /**
-     * Process dynamic data using XPath operations
-     * Supports any JSON structure with agenda groups
-     */
     public Data processDynamicData(Data data, String agendaGroup) {
         logger.info("Processing dynamic data with agenda group: {}", agendaGroup);
         logger.debug("Input data: {}", data);
@@ -32,9 +28,8 @@ public class DroolsServiceimpl implements DroolsService {
         try {
             kieSession.insert(data);
             
-            // Set agenda group focus if specified
+            
             if (agendaGroup != null && !agendaGroup.isEmpty()) {
-                // Handle multiple agenda groups separated by commas
                 String[] agendaGroups = agendaGroup.split(",");
                 for (String group : agendaGroups) {
                     String trimmedGroup = group.trim();
@@ -44,11 +39,11 @@ public class DroolsServiceimpl implements DroolsService {
             }
             
             int rulesFired = kieSession.fireAllRules();
-            logger.info("✅ Dynamic rules fired: {} rules", rulesFired);
+            logger.info("Dynamic rules fired: {} rules", rulesFired);
             logger.debug("Output data: {}", data);
             
             if (rulesFired == 0) {
-                logger.warn("❌ NO dynamic rules fired - check DRL format and agenda group!");
+                logger.warn("NO dynamic rules fired - check DRL format and agenda group!");
             }
             
             return data;
