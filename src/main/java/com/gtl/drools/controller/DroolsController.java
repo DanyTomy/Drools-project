@@ -5,7 +5,6 @@ package com.gtl.drools.controller;
 // import com.example.drools.model.OrderWithAgendaRequest;
 import com.gtl.drools.model.Data;
 import com.gtl.drools.service.DroolsService;
-import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

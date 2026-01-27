@@ -8,11 +8,16 @@ import org.kie.api.runtime.KieSession;
 import org.kie.internal.io.ResourceFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+
 @Configuration
 public class DroolsConfig {
+
+    @Value("${drools.File.path}")
+    String rulesPath;
     
     private static final Logger logger = LoggerFactory.getLogger(DroolsConfig.class);
     @Bean
@@ -23,7 +28,6 @@ public class DroolsConfig {
 
         try {
             //  LOAD EXCEL DECISION TABLE
-            String rulesPath = "src/main/resources/rules";
             java.io.File rulesDir = new java.io.File(rulesPath);
             java.io.File[] files = rulesDir.listFiles((dir, name) -> name.endsWith(".xls") || name.endsWith(".xlsx"));
             if (files != null) {

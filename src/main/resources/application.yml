@@ -17,6 +17,9 @@ drools:
     parser:
       xls:
         ignore-value=*
+  File:
+    path:
+      src/main/resources/rules
 management:
   endpoints:
     web:
